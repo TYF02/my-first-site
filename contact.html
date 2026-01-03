@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+    <!DOCTYPE html> tells the browser: "This file is HTML5."
+    Without it, browsers may use "quirks mode" (old rules) and layouts can behave strangely.
+-->
+<html lang="en">
+  <!--
+        <html lang="en"> sets the language of the page to English.
+        This helps the screen readers and search engines understand your content.
+    -->
+  <head>
+    <!--
+        The <head> contains "behind-the-scenes" info (metadata).
+        Things in <head> usually do NOT show on the page itself.
+    -->
+    <meta charset="UTF-8" />
+    <!--
+        UTF-8 character encoding:
+        Allows your page to display many characters correctly (symbols, emojis, different languages).
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+        Viewport meta tag:
+        Makes the page scale correctly on phones/tablets.
+        Without this, your site may look zoomed-out or tiny on mobile.
+    -->
+    <title>Contact</title>
+    <!--
+        The <title> appears in the browser tab and in bookmarks.
+        It's also used by search engines.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!--
+        Links your CSS file to this HTML page.
+        This is how your stylin g(colors, spacing, layout) gets applied.
+    -->
+  </head>
+  <body>
+    <!--
+        The <body> contains the content that users see on the page.
+    -->
+    <header>
+      <!--
+            <header> is a semantic tag for the top area of a page/section.
+            Typpically contains the site title/logo and navigation.
+        -->
+      <div class="container header">
+        <!--
+            <div> is a non-semantic "generic box" used for layout.
+            class="container" usually:
+                - limits width (so lines aren't too long)
+                - centers content (margin: 0 auto)
+                - adds padding (space from the edges)
+            class="header" is often used to style the header layout (like Flexbox).
+        -->
+        <h1>Teo Yuan Fu</h1>
+        <!--
+            <h1> is the main heading of the page.
+            A page should usually have ONE <h1> that describes the page/site.
+        -->
+        <nav class="nav">
+          <!--
+            <nav> is a semantic tag for navigation links.
+            Screen readers can jump to navigation quickly because of this tag.
+            Style the nav cleanly.
+        -->
+          <a href="index.html">Home</a>
+          <!--
+            <a> is a link.
+            href="#" means "go to the top of this same page" (placeholder).
+            Later you can replace # with:
+                - another page: href="contact.html"
+                - or a section id: href="#learning"
+          -->
+          <a href="contact.html">Contact</a>
+          <a href="index.html#learning">Learning</a>
+          <!--
+                Learning link will go back to the learning section on the home page.
+            -->
+          <button id="themeBtn" type="button" aria-pressed="false">
+            Dark mode
+            <!--
+            type="button" prevents form-related weirdness
+            id="themeBtn" lets JavaScript find it
+            aria-pressed helps accessibility (screen readers)
+        -->
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!--
+            <main> is the semantic tag for the main content of the page.
+            There should usually be only ONE <main> per page.
+            Using class="container" keeps your main content centered and readable.
+        -->
+      <section>
+        <!--
+            <section> groups related content together.
+            Use <section> when the content forms a meaningful block on the page.
+        -->
+        <h2>Contact</h2>
+        <!--
+            <h2> is a sub-heading under the <h1>.
+            Headings should go in order (h1 -> h2 -> h3) for good structure.
+        -->
+        <p>Send me a message:</p>
+
+        <form id="contactForm">
+          <!--
+                <form> groups inputs so the user can submit information (like Name, Email, Message).
+                Later you'll learn how to send this data somewhere (to a server or an email service).
+            -->
+
+          <label for="name">Name</label><br />
+          <!--
+            <label> is the text describing an input.
+            for="name" MUST match the input's id="name".
+            This improves accessibility and lets users click the label to focus the input.
+          -->
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            required
+          /><br /><br />
+          <!--
+                <input> is a textbox.
+                type="text" = normal text input.
+                id="name" connects to <label for "name">.
+                name="name" is the field name used when the form is submitted.
+                placeholder shows hint text inside the box (not actual submitted value).
+            -->
+
+          <label for="email">Email</label><br />
+          <!--
+            Same label idea as above.
+            The for value must match the input id.
+          -->
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@email.com"
+            required
+          /><br /><br />
+          <!--
+            type="email" tells the browser this should look/behave like an email field.
+            It can give basic validation (e.g., requires something like name@domain.com).
+          -->
+
+          <label for="message">Message</label><br />
+          <!--
+            Label for the message box.
+          -->
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Type your message..."
+            required
+          ></textarea
+          ><br /><br />
+          <!--
+                <textarea> is for longer text (multiple lines).
+                rows="5" controls the visible height (about 5 lines).
+                id/name work the same way as with inputs.
+            -->
+
+          <button type="submit">Send</button>
+          <!--
+                A submit button sends the form.
+                Without a destination (action="..."), the form won't actually send anywhere yet.
+                For now, it's just practice building the form UI.
+            -->
+          <p id="formMsg"></p>
+          <!--
+            It is just an empty paragraph on your page that acts like a message box.
+            <p> = paragraph element (a place to show text).
+            id="formMsg" = a unique name so JavaScript can find it.
+            When there's an error, the message shows right under the button.
+            When it succeeds, the success message also appears there.
+          -->
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <!--
+            <footer> is a semantic tag for the bottom area of a page/section.
+            Common content: contact info, copyright, social links.
+        -->
+      <div class="container">
+        <!--
+            Re-using the container keeps footer content aligned with the rest of the page.
+        -->
+        <p>
+          Contact:
+          <a href="mailto:teoyuanfu@gmail.com">teoyuanfu@gmail.com</a>
+          <!--
+            <a ...> makes it clickable
+            mailto: tells the browser "open email compose"
+        --></p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <!--
+        Putting it near the bottom ensures HTML loads first before JS runs.
+    -->
+  </body>
+</html>

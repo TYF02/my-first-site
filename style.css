@@ -1,0 +1,161 @@
+/*
+The universal selector (*) targets EVERY element on the page.
+  We use it here for a common layout "reset" rule.
+*/
+* {
+  /*
+        box-sizing controls how width/height are calculated.
+        border-box means:
+            width = content + padding + border (easier to predict)
+        Without this (content-box), padding/border add EXTRA size and layouts get messy.
+    */
+  box-sizing: border-box;
+}
+
+body {
+  /* Removes the browser's default margin around the page */
+  margin: 0;
+
+  /* Sets a clean default font fot the whole site */
+  font-family: system-ui, Arial, sans-serif;
+  /*
+    system-ui uses the user's system font (Mac/Windows default),
+    which looks modern and loads fast.
+    Arial is a fallback, and sans-serif is the final fallback.
+  */
+
+  /* Improves readability by increasing space between lines */
+  line-height: 1.5;
+}
+
+.container {
+  /*
+        max-width limits how wide your content can stretch on large screens.
+        This keeps text readable (not too long per line).
+    */
+  max-width: 900px;
+
+  /*
+    margin: 0 auto centers the container horizontally:
+        - 0 = top/bottom margin
+        - auto = left/right margins automatically equal
+  */
+  margin: 0 auto;
+
+  /* Adds space inside the container so content doesn't touch screen edges */
+  padding: 16px;
+}
+
+main.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  /*
+     "header {" display: flex puts the header's direct children (your title + nav)
+     in a row by default.
+     
+     ".header {" displays name on left, nav on right
+    */
+  display: flex;
+
+  /*
+    Space between pushes the title to the left and nav to the right.
+    (It distributes extra space between items.)
+  */
+  justify-content: space-between;
+
+  /* Vertically aligns items nicely in the middle */
+  align-items: center;
+
+  /* Adds space between items without needing margins */
+  gap: 12px;
+}
+
+.nav {
+  /*
+        "nav a {" Adds spacing between each link.
+        Since each link is an <a>, we apply margin to the left side.
+
+        ".nav {" displays space links evenly without margins.
+    */
+  display: flex;
+
+  gap: 12px;
+}
+
+/* Link Styling */
+.nav a {
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.card {
+  /*
+        Card UI pattern:
+        A bordered box with padding and rounded corners
+        to make content blocks look separated and neat.
+    */
+  border: 1px solid #ddd; /* light gray border */
+  border-radius: 12px; /* rounded corners */
+  padding: 16px; /* space inside the card */
+  margin-top: 16px; /* space above the card */
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* Style the button to match the nav links */
+#themeBtn {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Dark theme styles apply when <body class="dark"> */
+body.dark {
+  background: #111;
+  color: #f2f2f2;
+}
+
+body.dark header,
+body.dark footer {
+  border-color: #333;
+}
+
+body.dark .card {
+  border-color: #333;
+}
+
+body.dark a {
+  color: #f2f2f2;
+}
+
+body.dark #themeBtn {
+  border-color: #444;
+  color: #f2f2f2;
+}
+
+#formMsg {
+  margin-top: 10px;
+  font-weight: 600px;
+}
+
+.input-error {
+  border-color: #e11d48; /* red-ish */
+}

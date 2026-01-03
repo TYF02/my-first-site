@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+    <!DOCTYPE html> tells the browser: "This file is HTML5."
+    Without it, browsers may use "quirks mode" (old rules) and layouts can behave strangely.
+-->
+<html lang="en">
+  <!--
+        <html lang="en"> sets the language of the page to English.
+        This helps the screen readers and search engines understand your content.
+    -->
+  <head>
+    <!--
+        The <head> contains "behind-the-scenes" info (metadata).
+        Things in <head> usually do NOT show on the page itself.
+    -->
+    <meta charset="UTF-8" />
+    <!--
+        UTF-8 character encoding:
+        Allows your page to display many characters correctly (symbols, emojis, different languages).
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+        Viewport meta tag:
+        Makes the page scale correctly on phones/tablets.
+        Without this, your site may look zoomed-out or tiny on mobile.
+    -->
+    <title>My First Site</title>
+    <!--
+        The <title> appears in the browser tab and in bookmarks.
+        It's also used by search engines.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!--
+        Links your CSS file to this HTML page.
+        This is how your stylin g(colors, spacing, layout) gets applied.
+    -->
+  </head>
+  <body>
+    <!--
+        The <body> contains the content that users see on the page.
+    -->
+    <header>
+      <!--
+            <header> is a semantic tag for the top area of a page/section.
+            Typpically contains the site title/logo and navigation.
+        -->
+      <div class="container header">
+        <!--
+            <div> is a non-semantic "generic box" used for layout.
+            class="container" usually:
+                - limits width (so lines aren't too long)
+                - centers content (margin: 0 auto)
+                - adds padding (space from the edges)
+            class="header" is often used to style the header layout (like Flexbox).
+        -->
+        <h1>Teo Yuan Fu</h1>
+        <!--
+            <h1> is the main heading of the page.
+            A page should usually have ONE <h1> that describes the page/site.
+        -->
+        <nav class="nav">
+          <!--
+            <nav> is a semantic tag for navigation links.
+            Screen readers can jump to navigationquickly because of this tag.
+        -->
+          <a href="index.html">Home</a>
+          <!--
+            <a> is a link.
+            href="#" means "go to the top of this same page" (placeholder).
+            Later you can replace # with:
+                - another page: href="contact.html"
+                - or a section id: href="#learning"
+          -->
+          <a href="contact.html">Contact</a>
+          <a href="#learning">Learning</a>
+          <button id="themeBtn" type="button" aria-pressed="false">
+            Dark mode
+            <!--
+                type="button" prevents form-related weirdness
+                id="themeBtn" lets JavaScript find it
+                aria-pressed helps accessibility (screen readers)
+            -->
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!--
+            <main> is the semantic tag for the main content of the page.
+            There should usually be only ONE <main> per page.
+            Using class="container" keeps your main content centered and readable.
+        -->
+      <section>
+        <!--
+            <section> groups related content together.
+            Use <section> when the content forms a meaningful block on the page.
+        -->
+        <h2>About me</h2>
+        <!--
+            <h2> is a sub-heading under the <h1>.
+            Headings should go in order (h1 -> h2 -> h3) for good structure.
+        -->
+        <p>
+          I'm learning about front-end development and building projects weekly.
+        </p>
+        <!--
+            <p> is a paragraph of text.
+            Use <p> for normal readable sentences.
+        -->
+      </section>
+
+      <section id="learning" class="card">
+        <!--
+            id="learning" gives this section a unique name so links can jump here (#learning).
+            class="card" is usually used in CSS to add a "card" look:
+                - border
+                - padding
+                - rounded corners
+                - maybe a background color
+        -->
+        <h2>What I'm learning</h2>
+        <ul>
+          <!--
+                <ul> is a unordered list (bullet points).
+                Use <ul> when the order doesn't matter.
+            -->
+          <li>Semantic HTML</li>
+          <!--
+            <li> is a list item.
+            <li> must live inside <ul> (bullets) or <ol> (numbered list).
+          -->
+          <li>CSS basics</li>
+          <li>Flexbox (soon)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <!--
+            <footer> is a semantic tag for the bottom area of a page/section.
+            Common content: contact info, copyright, social links.
+        -->
+      <div class="container">
+        <!--
+            Re-using the container keeps footer content aligned with the rest of the page.
+        -->
+        <p>
+          Contact:
+          <a href="mailto:teoyuanfu@gmail.com">teoyuanfu@gmail.com</a>
+          <!--
+            <a ...> makes it clickable
+            mailto: tells the browser "open email compose"
+        --></p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <!--
+    Putting it near the bottom ensures the HTML loads first before JS runs.
+    -->
+  </body>
+</html>
